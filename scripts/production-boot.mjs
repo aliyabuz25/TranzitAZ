@@ -73,8 +73,15 @@ async function ensureSqliteDatabases() {
   console.log(`Ensuring SQLite database at: ${sqlitePath}`);
 
   try {
-    const { DatabaseSync } = await import("node:sqlite");
-    const db = new DatabaseSync(sqlitePath);
+    mkdirSync(path.dirname(sqlitePath), { recursive: true });
+    let db;
+    try {
+      const { DatabaseSync } = await import("node:sqlite");
+      db = new DatabaseSync(sqlitePath);
+    } catch {
+      const { default: BetterSqlite3 } = await import("better-sqlite3");
+      db = new BetterSqlite3(sqlitePath);
+    }
 
     db.exec(`
       CREATE TABLE IF NOT EXISTS public_listings (
@@ -183,7 +190,6 @@ console.log(
 
 let migrated = false;
 let lastHint = "";
-await ensureCargoPostEditTrackingColumns();
 for (let attempt = 1; attempt <= 20; attempt++) {
   const result = spawnSync("npx", ["prisma", "migrate", "deploy"], {
     env,
@@ -225,6 +231,8 @@ for (let attempt = 1; attempt <= 20; attempt++) {
 if (!migrated) {
   fail(lastHint || "prisma migrate deploy failed after retries");
 }
+
+await ensureCargoPostEditTrackingColumns();
 
 console.log("Ensuring PostgreSQL admin user (not from Portainer env)...");
 {
