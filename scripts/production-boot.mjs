@@ -37,7 +37,8 @@ function buildDatabaseUrl() {
     );
   }
 
-  return `postgresql://${encodeURIComponent(user)}:${encodeURIComponent(password)}@postgres:5432/${encodeURIComponent(db)}?schema=public`;
+  const host = process.env.POSTGRES_HOST?.trim() || "logistika-postgres";
+  return `postgresql://${encodeURIComponent(user)}:${encodeURIComponent(password)}@${host}:5432/${encodeURIComponent(db)}?schema=public`;
 }
 
 function run(command, args, env) {
@@ -185,7 +186,7 @@ await ensureSqliteDatabases();
 
 
 console.log(
-  `DB target: ${process.env.POSTGRES_USER}@postgres:5432/${process.env.POSTGRES_DB}`
+  `DB target: ${process.env.POSTGRES_USER}@${process.env.POSTGRES_HOST?.trim() || "logistika-postgres"}:5432/${process.env.POSTGRES_DB}`
 );
 
 let migrated = false;
