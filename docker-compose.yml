@@ -10,33 +10,24 @@ services:
       - /bin/bash
       - -c
       - |
-        rm -f /tmp/.pg_env_synced
-        (
-          until pg_isready -h 127.0.0.1 -p 5432 -q; do sleep 1; done
-          ADMIN_USER=""
-          for u in "$$POSTGRES_USER" postgres logistika tranzit admin; do
-            if [ -n "$$u" ] && gosu postgres psql -U "$$u" -d postgres -tAc "SELECT 1" >/dev/null 2>&1; then
-              ADMIN_USER="$$u"
-              break
-            fi
-          done
-          if [ -n "$$ADMIN_USER" ]; then
-            printf "%s\n" \
-              "SELECT format('CREATE ROLE %I WITH LOGIN SUPERUSER PASSWORD %L', :'pg_user', :'pg_pass') WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = :'pg_user') \\gexec" \
-              "SELECT format('ALTER ROLE %I WITH LOGIN SUPERUSER PASSWORD %L', :'pg_user', :'pg_pass') \\gexec" \
-              "SELECT format('CREATE DATABASE %I OWNER %I', :'pg_db', :'pg_user') WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = :'pg_db') \\gexec" \
-              | gosu postgres psql -v ON_ERROR_STOP=1 -U "$$ADMIN_USER" -d postgres \
-                -v pg_user="$$POSTGRES_USER" \
-                -v pg_pass="$$POSTGRES_PASSWORD" \
-                -v pg_db="$$POSTGRES_DB"
-          fi
-          touch /tmp/.pg_env_synced
-        ) &
+        if [ -f /var/lib/postgresql/data/PG_VERSION ]; then
+          echo "[pg-sync] Existing PostgreSQL volume detected — syncing role, password, and database from env..."
+          U_ID="$${POSTGRES_USER//\"/\"\"}"
+          P_LIT="$${POSTGRES_PASSWORD//\'/\'\'}"
+          D_ID="$${POSTGRES_DB//\"/\"\"}"
+          printf 'CREATE ROLE "%s" WITH LOGIN SUPERUSER PASSWORD '\''%s'\'';\n' "$$U_ID" "$$P_LIT" \
+            | gosu postgres postgres --single -j -D /var/lib/postgresql/data postgres >/dev/null 2>&1 || true
+          printf 'ALTER ROLE "%s" WITH LOGIN SUPERUSER PASSWORD '\''%s'\'';\n' "$$U_ID" "$$P_LIT" \
+            | gosu postgres postgres --single -j -D /var/lib/postgresql/data postgres || true
+          printf 'CREATE DATABASE "%s" OWNER "%s";\n' "$$D_ID" "$$U_ID" \
+            | gosu postgres postgres --single -j -D /var/lib/postgresql/data postgres >/dev/null 2>&1 || true
+          echo "[pg-sync] Sync finished."
+        fi
         exec docker-entrypoint.sh postgres
     volumes:
       - /datastore/logistika/postgres-16-v3:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "test -f /tmp/.pg_env_synced && pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      test: ["CMD-SHELL", "PGPASSWORD=\"$$POSTGRES_PASSWORD\" psql -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\" -tAc 'SELECT 1' >/dev/null"]
       interval: 10s
       timeout: 5s
       retries: 5
