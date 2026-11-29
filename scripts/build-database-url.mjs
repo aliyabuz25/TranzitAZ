@@ -25,5 +25,6 @@ if (
   process.exit(1);
 }
 
-const url = `postgresql://${encodeURIComponent(user)}:${encodeURIComponent(password)}@postgres:5432/${encodeURIComponent(db)}?schema=public`;
+const host = process.env.POSTGRES_HOST?.trim() || "logistika-postgres";
+const url = `postgresql://${encodeURIComponent(user)}:${encodeURIComponent(password)}@${host}:5432/${encodeURIComponent(db)}?schema=public`;
 process.stdout.write(url);
