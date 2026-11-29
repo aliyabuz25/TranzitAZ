@@ -888,6 +888,10 @@
                     <i class="bi bi-search"></i>
                     <span>SEO Ayarları</span>
                 </a>
+                <a href="/dashboard/backup" class="nav-link-item <%= path === '/dashboard/backup' ? 'active' : '' %>" title="Backup">
+                    <i class="bi bi-database-down"></i>
+                    <span>Backup</span>
+                </a>
             <% } %>
 
             <% if (!(user && user.role === 'ADMIN')) { %>

@@ -1,0 +1,134 @@
+<%- include('partials/header') %>
+
+<div class="container-fluid py-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+            <h4 class="fw-bold mb-1" style="color: #0f172a;">Tam Backup &amp; Geri Yükləmə</h4>
+            <p class="text-muted mb-0" style="font-size: 0.9rem;">
+                PostgreSQL (bütün cədvəllər) və SQLite məlumatlarının tam yedeğini alın, yükləyin və ya geri bərpa edin.
+            </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <form action="/dashboard/backup/create" method="POST" class="d-inline">
+                <button type="submit" class="btn btn-outline-dark fw-semibold px-3 py-2" style="border-radius: 10px;">
+                    <i class="bi bi-hdd-stack me-1"></i> Serverdə Backup Al
+                </button>
+            </form>
+            <a href="/dashboard/backup/download-now" class="btn fw-semibold px-3 py-2 text-white" style="background: var(--brand-orange); border-radius: 10px;">
+                <i class="bi bi-cloud-arrow-down me-1"></i> Tam Backup Al &amp; İndir
+            </a>
+        </div>
+    </div>
+
+    <% if (message) { %>
+        <div class="alert alert-success border-0 shadow-sm d-flex align-items-center" style="border-radius: 12px;">
+            <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+            <div><%= message %></div>
+        </div>
+    <% } %>
+
+    <% if (error) { %>
+        <div class="alert alert-danger border-0 shadow-sm d-flex align-items-center" style="border-radius: 12px;">
+            <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
+            <div><%= error %></div>
+        </div>
+    <% } %>
+
+    <!-- Upload & Restore Card -->
+    <div class="card border-0 shadow-sm mb-4" style="border-radius: 14px;">
+        <div class="card-body p-4">
+            <h6 class="fw-bold mb-1" style="color: #0f172a;">
+                <i class="bi bi-cloud-arrow-up me-2" style="color: var(--brand-orange);"></i>Backup Faylı Yüklə &amp; Geri Bərpa Et
+            </h6>
+            <p class="text-muted mb-3" style="font-size: 0.875rem;">
+                Daha əvvəl endirdiyiniz <code>.json.gz</code> və ya <code>.json</code> backup faylını seçib yükləyin. Diqqət: geri bərpa mövcud verilənləri backup faylındakı məlumatlarla əvəz edəcək.
+            </p>
+            <form action="/dashboard/backup/restore-upload" method="POST" enctype="multipart/form-data"
+                  onsubmit="return confirm('Mövcud verilənlər bazası seçilmiş backup faylı ilə əvəz olunacaq. Davam etmək istəyirsiniz?');">
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-8">
+                        <input type="file" name="backupFile" accept=".gz,.json,application/gzip,application/json"
+                               class="form-control" style="border-radius: 10px;" required>
+                    </div>
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-dark w-100 fw-semibold py-2" style="border-radius: 10px;">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i> Yüklə &amp; Geri Bərpa Et
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Saved Backups List -->
+    <div class="card border-0 shadow-sm" style="border-radius: 14px;">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h6 class="fw-bold mb-0" style="color: #0f172a;">
+                    <i class="bi bi-archive me-2" style="color: var(--brand-orange);"></i>Serverdəki Backuplar (<%= backups.length %>)
+                </h6>
+            </div>
+
+            <% if (backups.length === 0) { %>
+                <div class="text-center py-5 text-muted">
+                    <i class="bi bi-database-dash fs-1 d-block mb-2 opacity-50"></i>
+                    <p class="mb-0">Hələ heç bir backup yaradılmayıb. Yuxarıdakı düymədən ilk tam backupınızı yarada bilərsiniz.</p>
+                </div>
+            <% } else { %>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Fayl adı</th>
+                                <th>Tarix</th>
+                                <th>Ölçü</th>
+                                <th class="text-end">Əməliyyatlar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% backups.forEach(function(item) { %>
+                                <tr>
+                                    <td class="fw-semibold" style="color: #0f172a;">
+                                        <i class="bi bi-file-earmark-zip me-2 text-muted"></i><%= item.filename %>
+                                    </td>
+                                    <td class="text-muted" style="font-size: 0.875rem;">
+                                        <%= new Date(item.createdAt).toLocaleString('az-AZ') %>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border">
+                                            <%= item.sizeBytes >= 1048576
+                                                ? (item.sizeBytes / 1048576).toFixed(2) + ' MB'
+                                                : (item.sizeBytes / 1024).toFixed(1) + ' KB' %>
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        <div class="d-inline-flex gap-2">
+                                            <a href="/dashboard/backup/download/<%= encodeURIComponent(item.filename) %>"
+                                               class="btn btn-sm btn-outline-primary" style="border-radius: 8px;" title="İndir">
+                                                <i class="bi bi-download me-1"></i>İndir
+                                            </a>
+                                            <form action="/dashboard/backup/restore/<%= encodeURIComponent(item.filename) %>" method="POST"
+                                                  onsubmit="return confirm('Bu backup geri yüklənəcək və mövcud məlumatlar əvəz olunacaq. Əminsiniz?');">
+                                                <button type="submit" class="btn btn-sm btn-outline-warning text-dark" style="border-radius: 8px;" title="Geri yüklə">
+                                                    <i class="bi bi-arrow-counterclockwise me-1"></i>Geri Yüklə
+                                                </button>
+                                            </form>
+                                            <form action="/dashboard/backup/delete/<%= encodeURIComponent(item.filename) %>" method="POST"
+                                                  onsubmit="return confirm('Bu backup faylı silinəcək. Davam edilsin?');">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger" style="border-radius: 8px;" title="Sil">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

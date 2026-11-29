@@ -28,6 +28,13 @@ const { makeUserRepository } = require('./postgresUserRepository');
 const { makeSettingsRepository } = require('./postgresSettingsRepository');
 const { parseAdminPhones, serializeAdminPhones, resolveAdminNotifyPhones, syncConnectedWhatsAppPhone } = require('./adminPhoneUtils');
 const { notifyAdminsPendingCargo } = require('./cargoApprovalNotify');
+const {
+  createFullBackup,
+  listBackups,
+  restoreFullBackup,
+  deleteBackup,
+  resolveBackupPath,
+} = require('./backupService');
 const passwordPolicy = require('../config/password-policy.json');
 
 const prisma = new PrismaClient();
@@ -1444,6 +1451,105 @@ app.post('/dashboard/seo', requireAuth, requireAdmin, async (req, res) => {
     } catch (e) {
         console.error('SEO ayarları saxlanmadı:', e);
         res.redirect(`/dashboard/seo?error=save&lang=${lang}`);
+    }
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Full Backup & Restore (PostgreSQL + SQLite)
+// ─────────────────────────────────────────────────────────────────────────────
+const backupUpload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 100 * 1024 * 1024 }, // 100 MB
+});
+
+app.get('/dashboard/backup', requireAuth, requireAdmin, async (req, res) => {
+    try {
+        const backups = listBackups();
+        res.render('backup-ayarlari', {
+            user: req.session.user,
+            path: '/dashboard/backup',
+            backups,
+            message: req.query.msg || null,
+            error: req.query.error || null,
+        });
+    } catch (e) {
+        console.error('Backup səhifəsi yüklənmədi:', e);
+        res.render('backup-ayarlari', {
+            user: req.session.user,
+            path: '/dashboard/backup',
+            backups: [],
+            message: null,
+            error: 'Backup siyahısı yüklənmədi.',
+        });
+    }
+});
+
+app.post('/dashboard/backup/create', requireAuth, requireAdmin, async (req, res) => {
+    try {
+        const info = await createFullBackup(prisma);
+        res.redirect(`/dashboard/backup?msg=${encodeURIComponent(`Tam backup yaradıldı: ${info.filename}`)}`);
+    } catch (e) {
+        console.error('Backup yaradılmadı:', e);
+        res.redirect(`/dashboard/backup?error=${encodeURIComponent(`Backup xətası: ${e.message}`)}`);
+    }
+});
+
+app.get('/dashboard/backup/download-now', requireAuth, requireAdmin, async (req, res) => {
+    try {
+        const info = await createFullBackup(prisma);
+        res.download(info.filePath, info.filename);
+    } catch (e) {
+        console.error('Backup endirilmədi:', e);
+        res.redirect(`/dashboard/backup?error=${encodeURIComponent(`Backup endirmə xətası: ${e.message}`)}`);
+    }
+});
+
+app.get('/dashboard/backup/download/:filename', requireAuth, requireAdmin, (req, res) => {
+    try {
+        const filePath = resolveBackupPath(req.params.filename);
+        if (!fs.existsSync(filePath)) {
+            return res.redirect(`/dashboard/backup?error=${encodeURIComponent('Backup faylı tapılmadı.')}`);
+        }
+        return res.download(filePath, path.basename(filePath));
+    } catch (e) {
+        return res.redirect(`/dashboard/backup?error=${encodeURIComponent(e.message)}`);
+    }
+});
+
+app.post('/dashboard/backup/restore-upload', requireAuth, requireAdmin, backupUpload.single('backupFile'), async (req, res) => {
+    try {
+        if (!req.file || !req.file.buffer) {
+            return res.redirect(`/dashboard/backup?error=${encodeURIComponent('Zəhmət olmasa backup faylı seçin.')}`);
+        }
+        const result = await restoreFullBackup(prisma, req.file.buffer, req.file.originalname);
+        res.redirect(`/dashboard/backup?msg=${encodeURIComponent(`Backup uğurla geri yükləndi (${result.totalTables} cədvəl, ${result.totalRows} sətir).`)}`);
+    } catch (e) {
+        console.error('Backup geri yüklənmədi:', e);
+        res.redirect(`/dashboard/backup?error=${encodeURIComponent(`Geri yükləmə xətası: ${e.message}`)}`);
+    }
+});
+
+app.post('/dashboard/backup/restore/:filename', requireAuth, requireAdmin, async (req, res) => {
+    try {
+        const filePath = resolveBackupPath(req.params.filename);
+        if (!fs.existsSync(filePath)) {
+            return res.redirect(`/dashboard/backup?error=${encodeURIComponent('Backup faylı tapılmadı.')}`);
+        }
+        const buffer = fs.readFileSync(filePath);
+        const result = await restoreFullBackup(prisma, buffer, req.params.filename);
+        res.redirect(`/dashboard/backup?msg=${encodeURIComponent(`"${req.params.filename}" geri yükləndi (${result.totalTables} cədvəl, ${result.totalRows} sətir).`)}`);
+    } catch (e) {
+        console.error('Server backup geri yüklənmədi:', e);
+        res.redirect(`/dashboard/backup?error=${encodeURIComponent(`Geri yükləmə xətası: ${e.message}`)}`);
+    }
+});
+
+app.post('/dashboard/backup/delete/:filename', requireAuth, requireAdmin, (req, res) => {
+    try {
+        deleteBackup(req.params.filename);
+        res.redirect(`/dashboard/backup?msg=${encodeURIComponent(`Backup silindi: ${req.params.filename}`)}`);
+    } catch (e) {
+        res.redirect(`/dashboard/backup?error=${encodeURIComponent(e.message)}`);
     }
 });
 
