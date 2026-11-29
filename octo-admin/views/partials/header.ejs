@@ -49,8 +49,9 @@
             background: #ffffff;
             color: #334155;
             z-index: 1040;
-            box-shadow: 1px 0 10px rgba(0,0,0,0.05);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-right: 1px solid #eef2f6;
+            box-shadow: none;
+            transition: width 0.24s cubic-bezier(0.4, 0, 0.2, 1), transform 0.24s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             flex-direction: column;
         }
@@ -64,7 +65,7 @@
             display: flex;
             align-items: center;
             border-bottom: 1px solid #f1f5f9;
-            height: 56px;
+            height: 60px;
         }
         
         .sidebar.collapsed .sidebar-header {
@@ -120,47 +121,70 @@
         }
 
         .sidebar .nav {
-            padding: 12px 10px;
+            padding: 14px 12px;
             flex-grow: 1;
             overflow-y: auto;
             overflow-x: hidden;
+            gap: 2px;
+            scrollbar-width: thin;
+            scrollbar-color: #e2e8f0 transparent;
+        }
+
+        .sidebar .nav::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar .nav::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 999px;
         }
         
         .sidebar.collapsed .nav {
-            padding: 12px 8px;
+            padding: 14px 8px;
             align-items: center;
         }
 
         .sidebar a.nav-link-item {
-            color: #64748b;
+            color: #475569;
             text-decoration: none;
-            padding: 8px 12px;
+            padding: 9px 12px;
             display: flex;
             align-items: center;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-            margin-bottom: 4px;
+            border-radius: 10px;
+            transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+            margin-bottom: 2px;
             font-weight: 500;
-            font-size: 0.9375rem;
+            font-size: 0.875rem;
+            letter-spacing: -0.01em;
             white-space: nowrap;
             width: 100%;
         }
         
         .sidebar.collapsed a.nav-link-item {
             justify-content: center;
-            padding: 8px;
-            width: auto;
+            padding: 9px;
+            width: 42px;
+            height: 42px;
         }
 
         .sidebar a.nav-link-item span {
-            transition: opacity 0.2s;
+            transition: opacity 0.18s ease;
         }
 
         .sidebar .menu-heading {
-            transition: opacity 0.2s;
+            transition: opacity 0.18s ease;
             white-space: nowrap;
             overflow: hidden;
-            font-size: 0.7rem;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #94a3b8;
+            padding: 12px 12px 6px;
+        }
+
+        .sidebar .menu-heading:first-child {
+            padding-top: 2px;
         }
 
         .sidebar.collapsed .menu-heading span {
@@ -168,12 +192,12 @@
         }
 
         .sidebar.collapsed .menu-heading {
-            height: 2px;
+            height: 1px;
             padding: 0;
             margin: 10px 0;
-            background-color: #f1f5f9;
-            width: 50%;
-            border-radius: 2px;
+            background-color: #eef2f6;
+            width: 28px;
+            border-radius: 1px;
         }
         
         .sidebar.collapsed a.nav-link-item span {
@@ -181,11 +205,11 @@
         }
 
         .sidebar a.nav-link-item i {
-            font-size: 1.05rem;
-            margin-right: 10px;
+            font-size: 1rem;
+            margin-right: 11px;
             color: #94a3b8;
-            transition: all 0.2s ease;
-            min-width: 20px;
+            transition: color 0.18s ease, transform 0.18s ease;
+            min-width: 18px;
             text-align: center;
         }
         
@@ -199,23 +223,30 @@
         }
 
         .sidebar a.nav-link-item:hover i {
-            color: var(--brand-orange);
+            color: #475569;
         }
 
         .sidebar a.nav-link-item.active {
-            color: var(--brand-orange-hover);
-            background-color: var(--brand-orange-light);
+            color: #0f172a;
+            background-color: #f1f5f9;
             font-weight: 600;
         }
 
         .sidebar a.nav-link-item.active i {
             color: var(--brand-orange);
         }
+
+        .sidebar-divider {
+            height: 1px;
+            background: #f1f5f9;
+            margin: 10px 8px;
+            width: calc(100% - 16px);
+        }
         
         .sidebar-footer {
-            padding: 12px 14px;
+            padding: 14px;
             border-top: 1px solid #f1f5f9;
-            background-color: #f8fafc;
+            background-color: #ffffff;
             overflow: hidden;
             white-space: nowrap;
         }
@@ -815,18 +846,18 @@
         </div>
         <div class="nav flex-column">
             <% if(user && user.role === 'ADMIN') { %>
-                <div class="menu-heading px-3 py-2 mt-2 mb-1 text-xs font-bold text-slate-400 uppercase tracking-wider">
-                    <span>Admin Menu</span>
+                <div class="menu-heading">
+                    <span>İdarəetmə</span>
                 </div>
-                <a href="/dashboard/butun-elanlar" class="nav-link-item <%= path === '/dashboard/butun-elanlar' || path === '/dashboard/butun-elanlar' ? 'active' : '' %>" title="Bütün Elanlar">
+                <a href="/dashboard/butun-elanlar" class="nav-link-item <%= path === '/dashboard/butun-elanlar' ? 'active' : '' %>" title="Bütün Elanlar">
                     <i class="bi bi-collection"></i>
                     <span>Bütün Elanlar</span>
                 </a>
-                <a href="/dashboard/istifadeciler" class="nav-link-item <%= path === '/dashboard/istifadeciler' || path === '/dashboard/istifadeciler' ? 'active' : '' %>" title="İstifadəçilər">
+                <a href="/dashboard/istifadeciler" class="nav-link-item <%= path === '/dashboard/istifadeciler' ? 'active' : '' %>" title="İstifadəçilər">
                     <i class="bi bi-people"></i>
                     <span>İstifadəçilər</span>
                 </a>
-                <a href="/dashboard/kategoriler" class="nav-link-item <%= path === '/dashboard/kategoriler' || path === '/dashboard/kategoriler' ? 'active' : '' %>" title="Kateqoriyalar">
+                <a href="/dashboard/kategoriler" class="nav-link-item <%= path === '/dashboard/kategoriler' ? 'active' : '' %>" title="Kateqoriyalar">
                     <i class="bi bi-tags"></i>
                     <span>Kateqoriyalar</span>
                 </a>
@@ -834,7 +865,10 @@
                     <i class="bi bi-truck"></i>
                     <span>Avtomobil Onayları</span>
                 </a>
-                <a href="/dashboard/whatsapp" class="nav-link-item <%= path === '/dashboard/whatsapp' || path === '/dashboard/whatsapp' ? 'active' : '' %>" title="WhatsApp Ayarları">
+                <div class="menu-heading">
+                    <span>Ayarlar</span>
+                </div>
+                <a href="/dashboard/whatsapp" class="nav-link-item <%= path === '/dashboard/whatsapp' ? 'active' : '' %>" title="WhatsApp Ayarları">
                     <i class="bi bi-whatsapp"></i>
                     <span>WhatsApp Ayarları</span>
                 </a>
@@ -857,14 +891,14 @@
             <% } %>
 
             <% if (!(user && user.role === 'ADMIN')) { %>
-                <div class="menu-heading px-3 py-2 mt-2 mb-1 text-xs font-bold text-slate-400 uppercase tracking-wider">
+                <div class="menu-heading">
                     <span>Yük Sahibi Menu</span>
                 </div>
-                <a href="/dashboard/yeni-elan" class="nav-link-item <%= path === '/dashboard/yeni-elan' || path === '/dashboard/yeni-elan' ? 'active' : '' %>" title="Yeni Elan">
+                <a href="/dashboard/yeni-elan" class="nav-link-item <%= path === '/dashboard/yeni-elan' ? 'active' : '' %>" title="Yeni Elan">
                     <i class="bi bi-plus-circle"></i>
                     <span>Yeni Elan</span>
                 </a>
-                <a href="/dashboard/menim-elanlarim" class="nav-link-item <%= path === '/dashboard/menim-elanlarim' || path === '/dashboard/menim-elanlarim' ? 'active' : '' %>" title="Mənim elanlarım">
+                <a href="/dashboard/menim-elanlarim" class="nav-link-item <%= path === '/dashboard/menim-elanlarim' ? 'active' : '' %>" title="Mənim elanlarım">
                     <i class="bi bi-view-list"></i>
                     <span>Mənim elanlarım</span>
                 </a>
@@ -873,7 +907,7 @@
                     <span>Profil Ayarları</span>
                 </a>
             <% } %>
-            <hr class="my-2 border-light w-100">
+            <div class="sidebar-divider"></div>
             <a href="<%= typeof publicAppUrl !== 'undefined' ? publicAppUrl : 'https://tranzit.az' %>" class="nav-link-item" title="Sayta qayıt">
                 <i class="bi bi-box-arrow-up-right"></i>
                 <span>Sayta qayıt</span>
