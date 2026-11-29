@@ -147,9 +147,14 @@ export function phoneDigitMatchValues(raw: string): string[] {
   const out = new Set<string>();
   for (const e164 of phoneInterpretations(raw)) {
     out.add(phoneDigits(e164));
+    const parsed = parsePhoneNumberFromString(e164);
+    if (parsed?.nationalNumber) {
+      out.add(parsed.nationalNumber);
+      out.add(`0${parsed.nationalNumber}`);
+    }
   }
   const digits = phoneDigits(raw);
-  if (digits.length >= 10 && digits.length <= 15 && !digits.startsWith("0")) {
+  if (digits.length >= 9 && digits.length <= 15) {
     out.add(digits);
   }
   return [...out];

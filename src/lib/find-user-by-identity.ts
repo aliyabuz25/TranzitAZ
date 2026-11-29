@@ -71,8 +71,13 @@ export async function findUserByIdentity(identity: string): Promise<User | null>
   if (!trimmed) return null;
 
   if (isEmailIdentity(trimmed)) {
-    return prisma.user.findUnique({
-      where: { email: trimmed.toLowerCase() },
+    return prisma.user.findFirst({
+      where: {
+        email: {
+          equals: trimmed,
+          mode: "insensitive",
+        },
+      },
     });
   }
 

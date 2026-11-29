@@ -51,6 +51,6 @@ export async function POST(request: Request) {
       return fail(INVALID_LOGIN, 401, parseZodError(error));
     }
     console.error("[auth/login]", error);
-    return fail(INVALID_LOGIN, 401);
+    return fail("Server xətası baş verdi.", 500);
   }
 }
