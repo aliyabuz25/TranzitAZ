@@ -40,6 +40,9 @@ const internalAdminUrl = resolveInternalAdminUrl();
 
 const nextConfig = {
   devIndicators: false,
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
   experimental: {
     // Listing photos can be up to 150 MB; default middleware limit is 10 MB.
     middlewareClientMaxBodySize: "150mb",

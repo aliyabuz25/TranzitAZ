@@ -30,6 +30,7 @@ ARG NEXT_PUBLIC_APP_URL=https://tranzit.az
 ARG NEXTAUTH_URL=https://tranzit.az
 ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL
 ENV NEXTAUTH_URL=$NEXTAUTH_URL
+ENV NODE_OPTIONS="--max-old-space-size=2048"
 
 RUN npm run build
 
