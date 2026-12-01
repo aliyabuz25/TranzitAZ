@@ -16,7 +16,7 @@
             --brand-orange-hover: #ea580c;
             --brand-orange-light: #fff7ed;
             --brand-orange-soft: #ffedd5;
-            --sidebar-width: 240px;
+            --sidebar-width: 252px;
             --sidebar-collapsed-width: 72px;
         }
 
@@ -145,13 +145,15 @@
         }
 
         .sidebar a.nav-link-item {
+            position: relative;
             color: #475569;
             text-decoration: none;
             padding: 9px 12px;
             display: flex;
             align-items: center;
+            gap: 11px;
             border-radius: 10px;
-            transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+            transition: background-color 0.16s ease, color 0.16s ease;
             margin-bottom: 2px;
             font-weight: 500;
             font-size: 0.875rem;
@@ -162,17 +164,18 @@
         
         .sidebar.collapsed a.nav-link-item {
             justify-content: center;
-            padding: 9px;
-            width: 42px;
-            height: 42px;
+            padding: 0;
+            width: 44px;
+            height: 44px;
+            gap: 0;
         }
 
         .sidebar a.nav-link-item span {
-            transition: opacity 0.18s ease;
+            transition: opacity 0.16s ease;
         }
 
         .sidebar .menu-heading {
-            transition: opacity 0.18s ease;
+            transition: opacity 0.16s ease;
             white-space: nowrap;
             overflow: hidden;
             font-size: 0.6875rem;
@@ -180,7 +183,7 @@
             letter-spacing: 0.06em;
             text-transform: uppercase;
             color: #94a3b8;
-            padding: 12px 12px 6px;
+            padding: 14px 12px 6px;
         }
 
         .sidebar .menu-heading:first-child {
@@ -195,8 +198,8 @@
             height: 1px;
             padding: 0;
             margin: 10px 0;
-            background-color: #eef2f6;
-            width: 28px;
+            background-color: #e2e8f0;
+            width: 24px;
             border-radius: 1px;
         }
         
@@ -204,17 +207,13 @@
             display: none;
         }
 
-        .sidebar a.nav-link-item i {
-            font-size: 1rem;
-            margin-right: 11px;
-            color: #94a3b8;
-            transition: color 0.18s ease, transform 0.18s ease;
-            min-width: 18px;
-            text-align: center;
-        }
-        
-        .sidebar.collapsed a.nav-link-item i {
-            margin-right: 0;
+        .sidebar a.nav-link-item svg.lucide {
+            width: 18px;
+            height: 18px;
+            stroke-width: 1.85;
+            color: #64748b;
+            flex-shrink: 0;
+            transition: color 0.16s ease;
         }
 
         .sidebar a.nav-link-item:hover {
@@ -222,17 +221,32 @@
             background-color: #f8fafc;
         }
 
-        .sidebar a.nav-link-item:hover i {
-            color: #475569;
+        .sidebar a.nav-link-item:hover svg.lucide {
+            color: #0f172a;
         }
 
         .sidebar a.nav-link-item.active {
-            color: #0f172a;
-            background-color: #f1f5f9;
+            color: #c2410c;
+            background-color: var(--brand-orange-light);
             font-weight: 600;
         }
 
-        .sidebar a.nav-link-item.active i {
+        .sidebar a.nav-link-item.active::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            bottom: 8px;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background-color: var(--brand-orange);
+        }
+
+        .sidebar.collapsed a.nav-link-item.active::before {
+            display: none;
+        }
+
+        .sidebar a.nav-link-item.active svg.lucide {
             color: var(--brand-orange);
         }
 
@@ -849,47 +863,47 @@
                 <div class="menu-heading">
                     <span>İdarəetmə</span>
                 </div>
-                <a href="/dashboard/butun-elanlar" class="nav-link-item <%= path === '/dashboard/butun-elanlar' ? 'active' : '' %>" title="Bütün Elanlar">
-                    <i class="bi bi-collection"></i>
+                <a href="/dashboard/butun-elanlar" class="nav-link-item <%= path === '/dashboard/butun-elanlar' ? 'active' : '' %>" data-bs-toggle="tooltip" data-bs-placement="right" title="Bütün Elanlar">
+                    <i data-lucide="layers"></i>
                     <span>Bütün Elanlar</span>
                 </a>
-                <a href="/dashboard/istifadeciler" class="nav-link-item <%= path === '/dashboard/istifadeciler' ? 'active' : '' %>" title="İstifadəçilər">
-                    <i class="bi bi-people"></i>
+                <a href="/dashboard/istifadeciler" class="nav-link-item <%= path === '/dashboard/istifadeciler' ? 'active' : '' %>" data-bs-toggle="tooltip" data-bs-placement="right" title="İstifadəçilər">
+                    <i data-lucide="users"></i>
                     <span>İstifadəçilər</span>
                 </a>
-                <a href="/dashboard/kategoriler" class="nav-link-item <%= path === '/dashboard/kategoriler' ? 'active' : '' %>" title="Kateqoriyalar">
-                    <i class="bi bi-tags"></i>
+                <a href="/dashboard/kategoriler" class="nav-link-item <%= path === '/dashboard/kategoriler' ? 'active' : '' %>" data-bs-toggle="tooltip" data-bs-placement="right" title="Kateqoriyalar">
+                    <i data-lucide="tags"></i>
                     <span>Kateqoriyalar</span>
                 </a>
-                <a href="/dashboard/avtomobiller" class="nav-link-item <%= path === '/dashboard/avtomobiller' ? 'active' : '' %>" title="Avtomobil Onayları">
-                    <i class="bi bi-truck"></i>
+                <a href="/dashboard/avtomobiller" class="nav-link-item <%= path === '/dashboard/avtomobiller' ? 'active' : '' %>" data-bs-toggle="tooltip" data-bs-placement="right" title="Avtomobil Onayları">
+                    <i data-lucide="truck"></i>
                     <span>Avtomobil Onayları</span>
                 </a>
                 <div class="menu-heading">
                     <span>Ayarlar</span>
                 </div>
-                <a href="/dashboard/whatsapp" class="nav-link-item <%= path === '/dashboard/whatsapp' ? 'active' : '' %>" title="WhatsApp Ayarları">
-                    <i class="bi bi-whatsapp"></i>
+                <a href="/dashboard/whatsapp" class="nav-link-item <%= path === '/dashboard/whatsapp' ? 'active' : '' %>" data-bs-toggle="tooltip" data-bs-placement="right" title="WhatsApp Ayarları">
+                    <i data-lucide="message-circle"></i>
                     <span>WhatsApp Ayarları</span>
                 </a>
-                <a href="/dashboard/footer-ayarlari" class="nav-link-item <%= path === '/dashboard/footer-ayarlari' ? 'active' : '' %>" title="Footer Ayarları">
-                    <i class="bi bi-layout-text-window-reverse"></i>
+                <a href="/dashboard/footer-ayarlari" class="nav-link-item <%= path === '/dashboard/footer-ayarlari' ? 'active' : '' %>" data-bs-toggle="tooltip" data-bs-placement="right" title="Footer Ayarları">
+                    <i data-lucide="panel-bottom"></i>
                     <span>Footer Ayarları</span>
                 </a>
-                <a href="/dashboard/filter-ayarlari" class="nav-link-item <%= path === '/dashboard/filter-ayarlari' ? 'active' : '' %>" title="Filter Ayarları">
-                    <i class="bi bi-funnel"></i>
+                <a href="/dashboard/filter-ayarlari" class="nav-link-item <%= path === '/dashboard/filter-ayarlari' ? 'active' : '' %>" data-bs-toggle="tooltip" data-bs-placement="right" title="Filter Ayarları">
+                    <i data-lucide="sliders-horizontal"></i>
                     <span>Filter Ayarları</span>
                 </a>
-                <a href="/dashboard/sehife-mezmunu" class="nav-link-item <%= path === '/dashboard/sehife-mezmunu' ? 'active' : '' %>" title="Səhifə Məzmunu">
-                    <i class="bi bi-file-earmark-text"></i>
+                <a href="/dashboard/sehife-mezmunu" class="nav-link-item <%= path === '/dashboard/sehife-mezmunu' ? 'active' : '' %>" data-bs-toggle="tooltip" data-bs-placement="right" title="Səhifə Məzmunu">
+                    <i data-lucide="file-text"></i>
                     <span>Səhifə Məzmunu</span>
                 </a>
-                <a href="/dashboard/seo" class="nav-link-item <%= path === '/dashboard/seo' ? 'active' : '' %>" title="SEO Ayarları">
-                    <i class="bi bi-search"></i>
+                <a href="/dashboard/seo" class="nav-link-item <%= path === '/dashboard/seo' ? 'active' : '' %>" data-bs-toggle="tooltip" data-bs-placement="right" title="SEO Ayarları">
+                    <i data-lucide="search"></i>
                     <span>SEO Ayarları</span>
                 </a>
-                <a href="/dashboard/backup" class="nav-link-item <%= path === '/dashboard/backup' ? 'active' : '' %>" title="Backup">
-                    <i class="bi bi-database-down"></i>
+                <a href="/dashboard/backup" class="nav-link-item <%= path === '/dashboard/backup' ? 'active' : '' %>" data-bs-toggle="tooltip" data-bs-placement="right" title="Backup">
+                    <i data-lucide="database-backup"></i>
                     <span>Backup</span>
                 </a>
             <% } %>
@@ -898,22 +912,22 @@
                 <div class="menu-heading">
                     <span>Yük Sahibi Menu</span>
                 </div>
-                <a href="/dashboard/yeni-elan" class="nav-link-item <%= path === '/dashboard/yeni-elan' ? 'active' : '' %>" title="Yeni Elan">
-                    <i class="bi bi-plus-circle"></i>
+                <a href="/dashboard/yeni-elan" class="nav-link-item <%= path === '/dashboard/yeni-elan' ? 'active' : '' %>" data-bs-toggle="tooltip" data-bs-placement="right" title="Yeni Elan">
+                    <i data-lucide="plus-circle"></i>
                     <span>Yeni Elan</span>
                 </a>
-                <a href="/dashboard/menim-elanlarim" class="nav-link-item <%= path === '/dashboard/menim-elanlarim' ? 'active' : '' %>" title="Mənim elanlarım">
-                    <i class="bi bi-view-list"></i>
+                <a href="/dashboard/menim-elanlarim" class="nav-link-item <%= path === '/dashboard/menim-elanlarim' ? 'active' : '' %>" data-bs-toggle="tooltip" data-bs-placement="right" title="Mənim elanlarım">
+                    <i data-lucide="list"></i>
                     <span>Mənim elanlarım</span>
                 </a>
-                <a href="/dashboard/profil" class="nav-link-item <%= path === '/dashboard/profil' ? 'active' : '' %>" title="Profil Ayarları">
-                    <i class="bi bi-person-gear"></i>
+                <a href="/dashboard/profil" class="nav-link-item <%= path === '/dashboard/profil' ? 'active' : '' %>" data-bs-toggle="tooltip" data-bs-placement="right" title="Profil Ayarları">
+                    <i data-lucide="user-cog"></i>
                     <span>Profil Ayarları</span>
                 </a>
             <% } %>
             <div class="sidebar-divider"></div>
-            <a href="<%= typeof publicAppUrl !== 'undefined' ? publicAppUrl : 'https://tranzit.az' %>" class="nav-link-item" title="Sayta qayıt">
-                <i class="bi bi-box-arrow-up-right"></i>
+            <a href="<%= typeof publicAppUrl !== 'undefined' ? publicAppUrl : 'https://tranzit.az' %>" class="nav-link-item" data-bs-toggle="tooltip" data-bs-placement="right" title="Sayta qayıt">
+                <i data-lucide="external-link"></i>
                 <span>Sayta qayıt</span>
             </a>
         </div>
