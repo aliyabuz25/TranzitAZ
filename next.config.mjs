@@ -46,11 +46,11 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  productionBrowserSourceMaps: false,
   experimental: {
     // Listing photos can be up to 150 MB; default middleware limit is 10 MB.
     middlewareClientMaxBodySize: "150mb",
-    cpus: 2,
-    workerThreads: false,
+    webpackMemoryOptimizations: true,
   },
   output: "standalone",
   serverExternalPackages: ["better-sqlite3"],

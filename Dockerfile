@@ -37,16 +37,15 @@ ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL
 ENV NEXTAUTH_URL=$NEXTAUTH_URL
 ENV NODE_OPTIONS="--max-old-space-size=2048"
 
-RUN npm run build
+RUN npm run build && rm -rf .next/cache
 
-FROM base AS runtime
+FROM build AS runtime
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 
 WORKDIR /app
 
-COPY --from=build /app /app
 COPY octo-admin ./octo-admin
 COPY backend ./backend
 COPY scripts ./scripts
