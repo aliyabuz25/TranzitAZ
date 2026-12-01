@@ -1,129 +1,384 @@
 /* ==========================================================================
-   Tranzit.AZ Admin — Modern SaaS UI Design System (Shadcn / Linear inspired)
-   Zero-breakage layer over Bootstrap 5 grid, modals, tooltips & DataTables
+   Tranzit.AZ Admin — Executive SaaS Design System v3
+   Branded Deep Royal Purple (#1B0A33) + Signature Gold (#FEDE47)
+   Zero-breakage design system over Bootstrap 5 grid, modals & DataTables
    ========================================================================== */
 
 :root {
-    --ui-canvas: #f8fafc;
+    --ui-brand-dark: #1B0A33;
+    --ui-brand-darker: #130624;
+    --ui-brand-surface: #271247;
+    --ui-brand-gold: #FEDE47;
+    --ui-brand-gold-hover: #f5cd1b;
+    --ui-accent: #f97316;
+    --ui-accent-hover: #ea580c;
+
+    --ui-canvas: #f1f5f9;
     --ui-surface: #ffffff;
-    --ui-surface-subtle: #f1f5f9;
+    --ui-surface-subtle: #f8fafc;
     --ui-border: #e2e8f0;
     --ui-border-strong: #cbd5e1;
     --ui-text: #0f172a;
     --ui-text-secondary: #475569;
     --ui-text-muted: #64748b;
-    --ui-accent: #f97316;
-    --ui-accent-hover: #ea580c;
-    --ui-accent-soft: #fff7ed;
-    --ui-radius-sm: 8px;
-    --ui-radius-md: 12px;
-    --ui-radius-lg: 16px;
-    --ui-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-    --ui-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-    --ui-shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
-    --ui-ring: 0 0 0 3px rgba(249, 115, 22, 0.16);
+
+    --ui-radius-sm: 10px;
+    --ui-radius-md: 14px;
+    --ui-radius-lg: 18px;
+    --ui-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --ui-shadow-sm: 0 4px 16px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+    --ui-shadow-md: 0 18px 40px -10px rgba(15, 23, 42, 0.14);
+    --ui-ring: 0 0 0 3px rgba(27, 10, 51, 0.14);
 }
 
 body {
     background-color: var(--ui-canvas) !important;
-    color: var(--ui-text);
+    color: var(--ui-text) !important;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* Sticky frosted-glass topbar */
-.topbar {
-    background: rgba(255, 255, 255, 0.88) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--ui-border) !important;
-    box-shadow: none !important;
+/* ==========================================================================
+   Branded Deep Purple Sidebar
+   ========================================================================== */
+.sidebar {
+    background: linear-gradient(180deg, #20093d 0%, #16062b 100%) !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 4px 0 24px rgba(15, 6, 32, 0.14) !important;
 }
 
-/* Modern Cards */
-.card {
-    background: var(--ui-surface);
+.sidebar-header {
+    height: 68px !important;
+    padding: 16px 18px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.sidebar-brand .full-logo img {
+    filter: brightness(1.06) drop-shadow(0 1px 6px rgba(254, 222, 71, 0.18));
+}
+
+.sidebar-brand .compact-logo {
+    color: var(--ui-brand-gold) !important;
+}
+
+.sidebar-close-btn {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.sidebar-close-btn:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: var(--ui-brand-gold) !important;
+}
+
+.sidebar .nav {
+    padding: 16px 12px !important;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent !important;
+}
+
+.sidebar .nav::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18) !important;
+}
+
+.sidebar .menu-heading {
+    color: rgba(216, 198, 245, 0.5) !important;
+    font-size: 0.67rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.09em !important;
+    padding: 16px 12px 6px !important;
+}
+
+.sidebar .menu-heading:first-child {
+    padding-top: 2px !important;
+}
+
+.sidebar.collapsed .menu-heading {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.sidebar a.nav-link-item {
+    color: rgba(241, 245, 249, 0.78) !important;
+    padding: 10px 13px !important;
+    border-radius: 12px !important;
+    margin-bottom: 3px !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease !important;
+}
+
+.sidebar a.nav-link-item svg.lucide {
+    color: rgba(216, 198, 245, 0.68) !important;
+    transition: color 0.18s ease, transform 0.18s ease !important;
+}
+
+.sidebar a.nav-link-item:hover {
+    background-color: rgba(255, 255, 255, 0.09) !important;
+    color: #ffffff !important;
+}
+
+.sidebar a.nav-link-item:hover svg.lucide {
+    color: var(--ui-brand-gold) !important;
+}
+
+.sidebar a.nav-link-item.active {
+    background: var(--ui-brand-gold) !important;
+    color: var(--ui-brand-dark) !important;
+    font-weight: 700 !important;
+    box-shadow: 0 6px 18px rgba(254, 222, 71, 0.25) !important;
+}
+
+.sidebar a.nav-link-item.active::before {
+    display: none !important;
+}
+
+.sidebar a.nav-link-item.active svg.lucide {
+    color: var(--ui-brand-dark) !important;
+    stroke-width: 2.2 !important;
+}
+
+.sidebar-divider {
+    background: rgba(255, 255, 255, 0.1) !important;
+    margin: 12px 8px !important;
+}
+
+.sidebar-footer {
+    background: rgba(10, 3, 22, 0.42) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 14px !important;
+}
+
+.user-avatar {
+    width: 36px !important;
+    height: 36px !important;
+    background: var(--ui-brand-gold) !important;
+    color: var(--ui-brand-dark) !important;
+    font-weight: 800 !important;
+    font-size: 0.9rem !important;
+    box-shadow: 0 2px 8px rgba(254, 222, 71, 0.25);
+}
+
+.user-email {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 600 !important;
+    font-size: 0.8rem !important;
+}
+
+.logout-btn {
+    background: rgba(239, 68, 68, 0.12) !important;
+    border: 1px solid rgba(248, 113, 113, 0.28) !important;
+    color: #fca5a5 !important;
+    border-radius: 10px !important;
+    padding: 8px 12px !important;
+    font-weight: 600 !important;
+    gap: 8px;
+}
+
+.logout-btn:hover {
+    background: rgba(239, 68, 68, 0.24) !important;
+    border-color: rgba(248, 113, 113, 0.5) !important;
+    color: #ffffff !important;
+}
+
+.logout-btn svg.lucide {
+    width: 16px;
+    height: 16px;
+}
+
+/* ==========================================================================
+   Sticky Frosted Topbar
+   ========================================================================== */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    height: 64px !important;
+    padding: 0 28px !important;
+    margin-bottom: 24px !important;
+    background: rgba(255, 255, 255, 0.86) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--ui-border) !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03) !important;
+    justify-content: space-between;
+}
+
+.toggle-sidebar-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px !important;
+    background: var(--ui-surface-subtle) !important;
     border: 1px solid var(--ui-border) !important;
+    color: var(--ui-text) !important;
+}
+
+.toggle-sidebar-btn:hover {
+    background: var(--ui-brand-dark) !important;
+    border-color: var(--ui-brand-dark) !important;
+    color: var(--ui-brand-gold) !important;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topbar-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.topbar-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+.topbar-quick-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    background: var(--ui-brand-dark);
+    color: var(--ui-brand-gold) !important;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.topbar-quick-btn:hover {
+    background: #2b1050;
+    box-shadow: 0 4px 12px rgba(27, 10, 51, 0.22);
+    transform: translateY(-1px);
+}
+
+.topbar-quick-btn svg.lucide {
+    width: 15px;
+    height: 15px;
+}
+
+.content {
+    padding: 0 28px 36px !important;
+}
+
+/* ==========================================================================
+   Elevated Cards & Custom Panels (.card, .elan-card, etc.)
+   ========================================================================== */
+.card,
+.elan-card,
+.elan-table-wrap,
+.panel-card {
+    background: var(--ui-surface) !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
     border-radius: var(--ui-radius-lg) !important;
-    box-shadow: var(--ui-shadow-xs) !important;
-    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    box-shadow: var(--ui-shadow-sm) !important;
 }
 
 .card-header {
     background: transparent !important;
     border-bottom: 1px solid #f1f5f9 !important;
-    padding: 16px 20px !important;
-    font-weight: 600;
-    color: var(--ui-text);
+    padding: 18px 22px !important;
+    font-weight: 700 !important;
+    color: var(--ui-brand-dark) !important;
 }
 
 .card-body {
-    padding: 20px !important;
+    padding: 22px !important;
 }
 
-/* Modern Buttons */
+.elan-page-header h5,
+h4 {
+    color: var(--ui-brand-dark) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.025em !important;
+}
+
+.elan-stat {
+    border-radius: 12px !important;
+    padding: 7px 14px !important;
+    font-weight: 700 !important;
+    box-shadow: var(--ui-shadow-xs) !important;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
 .btn {
     border-radius: var(--ui-radius-sm) !important;
     font-weight: 600 !important;
     font-size: 0.875rem !important;
     letter-spacing: -0.01em;
-    padding: 0.5rem 0.95rem;
-    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease !important;
+    padding: 0.55rem 1.05rem;
+    transition: all 0.16s ease !important;
 }
 
 .btn:active {
-    transform: translateY(0.5px);
+    transform: translateY(1px);
 }
 
 .btn-sm {
-    padding: 0.35rem 0.7rem !important;
+    padding: 0.38rem 0.78rem !important;
     font-size: 0.8125rem !important;
-    border-radius: 7px !important;
+    border-radius: 8px !important;
 }
 
 .btn-primary {
-    background-color: var(--ui-accent) !important;
-    border-color: var(--ui-accent) !important;
-    color: #ffffff !important;
-    box-shadow: 0 1px 2px rgba(249, 115, 22, 0.22);
+    background-color: var(--ui-brand-dark) !important;
+    border-color: var(--ui-brand-dark) !important;
+    color: var(--ui-brand-gold) !important;
+    box-shadow: 0 3px 10px rgba(27, 10, 51, 0.18) !important;
 }
 
 .btn-primary:hover,
 .btn-primary:focus {
-    background-color: var(--ui-accent-hover) !important;
-    border-color: var(--ui-accent-hover) !important;
-    box-shadow: var(--ui-ring) !important;
+    background-color: #2c1054 !important;
+    border-color: #2c1054 !important;
+    color: var(--ui-brand-gold) !important;
+    box-shadow: 0 6px 16px rgba(27, 10, 51, 0.26) !important;
 }
 
 .btn-dark {
-    background-color: #0f172a !important;
-    border-color: #0f172a !important;
+    background-color: var(--ui-brand-dark) !important;
+    border-color: var(--ui-brand-dark) !important;
     color: #ffffff !important;
 }
 
 .btn-dark:hover {
-    background-color: #1e293b !important;
-    border-color: #1e293b !important;
+    background-color: #2c1054 !important;
+    border-color: #2c1054 !important;
 }
 
 .btn-outline-secondary,
 .btn-outline-dark {
     border-color: var(--ui-border-strong) !important;
-    color: var(--ui-text) !important;
+    color: var(--ui-brand-dark) !important;
     background: var(--ui-surface) !important;
 }
 
 .btn-outline-secondary:hover,
 .btn-outline-dark:hover {
     background: var(--ui-surface-subtle) !important;
-    border-color: #94a3b8 !important;
-    color: var(--ui-text) !important;
+    border-color: var(--ui-brand-dark) !important;
 }
 
-/* Modern Form Controls */
+/* ==========================================================================
+   Form Controls
+   ========================================================================== */
 .form-label {
     font-size: 0.8125rem !important;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
     color: #334155 !important;
     margin-bottom: 6px !important;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
@@ -131,31 +386,25 @@ body {
 
 .form-control,
 .form-select {
-    border-radius: 10px !important;
+    border-radius: 11px !important;
     border: 1px solid var(--ui-border-strong) !important;
-    background-color: var(--ui-surface) !important;
+    background-color: #ffffff !important;
     color: var(--ui-text) !important;
     font-size: 0.875rem !important;
-    padding: 0.55rem 0.85rem !important;
+    padding: 0.6rem 0.9rem !important;
     box-shadow: var(--ui-shadow-xs);
     transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
 }
 
 .form-control:focus,
 .form-select:focus {
-    border-color: var(--ui-accent) !important;
+    border-color: var(--ui-brand-dark) !important;
     box-shadow: var(--ui-ring) !important;
 }
 
-.input-group-text {
-    border-radius: 10px 0 0 10px !important;
-    border-color: var(--ui-border-strong) !important;
-    background-color: var(--ui-canvas) !important;
-    color: var(--ui-text-muted) !important;
-    font-size: 0.875rem;
-}
-
-/* Modern Tables & DataTables */
+/* ==========================================================================
+   Tables & DataTables
+   ========================================================================== */
 .table {
     --bs-table-bg: transparent;
     --bs-table-hover-bg: #f8fafc;
@@ -165,18 +414,18 @@ body {
 
 .table thead th {
     background-color: #f8fafc !important;
-    color: var(--ui-text-muted) !important;
+    color: #475569 !important;
     font-size: 0.72rem !important;
-    font-weight: 700 !important;
+    font-weight: 800 !important;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     border-bottom: 1px solid var(--ui-border) !important;
-    padding: 12px 14px !important;
+    padding: 13px 16px !important;
     white-space: nowrap;
 }
 
 .table tbody td {
-    padding: 13px 14px !important;
+    padding: 14px 16px !important;
     border-bottom: 1px solid #f1f5f9 !important;
     color: #1e293b;
     vertical-align: middle;
@@ -186,16 +435,8 @@ body {
     border-bottom: none !important;
 }
 
-.dataTables_wrapper .dataTables_filter input,
-.dataTables_wrapper .dataTables_length select {
-    border-radius: 9px !important;
-    border: 1px solid var(--ui-border-strong) !important;
-    padding: 5px 10px !important;
-    font-size: 0.85rem !important;
-}
-
 .pagination .page-link {
-    border-radius: 8px !important;
+    border-radius: 9px !important;
     margin: 0 2px;
     border: 1px solid var(--ui-border) !important;
     color: var(--ui-text-secondary) !important;
@@ -204,51 +445,32 @@ body {
 }
 
 .pagination .page-item.active .page-link {
-    background-color: var(--ui-accent) !important;
-    border-color: var(--ui-accent) !important;
-    color: #ffffff !important;
+    background-color: var(--ui-brand-dark) !important;
+    border-color: var(--ui-brand-dark) !important;
+    color: var(--ui-brand-gold) !important;
 }
 
-/* Modern Soft Badges */
+/* ==========================================================================
+   Badges, Modals, Alerts, Tabs
+   ========================================================================== */
 .badge {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
     font-size: 0.75rem !important;
-    padding: 0.35em 0.7em !important;
+    padding: 0.38em 0.75em !important;
     border-radius: 999px !important;
-    letter-spacing: 0.01em;
 }
 
-.badge.bg-success {
-    background-color: #dcfce7 !important;
-    color: #15803d !important;
-}
+.badge.bg-success { background-color: #dcfce7 !important; color: #15803d !important; }
+.badge.bg-warning { background-color: #fef3c7 !important; color: #b45309 !important; }
+.badge.bg-danger  { background-color: #fee2e2 !important; color: #b91c1c !important; }
+.badge.bg-primary { background-color: #ede9fe !important; color: #5b21b6 !important; }
+.badge.bg-secondary { background-color: #f1f5f9 !important; color: #475569 !important; }
 
-.badge.bg-warning {
-    background-color: #fef3c7 !important;
-    color: #b45309 !important;
-}
-
-.badge.bg-danger {
-    background-color: #fee2e2 !important;
-    color: #b91c1c !important;
-}
-
-.badge.bg-primary {
-    background-color: #ffedd5 !important;
-    color: #c2410c !important;
-}
-
-.badge.bg-secondary {
-    background-color: #f1f5f9 !important;
-    color: #475569 !important;
-}
-
-/* Modern Modals */
 .modal-backdrop.show {
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    background-color: rgba(15, 23, 42, 0.45) !important;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    background-color: rgba(15, 6, 32, 0.5) !important;
 }
 
 .modal-content {
@@ -263,53 +485,42 @@ body {
     padding: 18px 22px !important;
 }
 
-.modal-body {
-    padding: 20px 22px !important;
-}
-
 .modal-footer {
     border-top: 1px solid #f1f5f9 !important;
     background: #f8fafc;
     padding: 14px 22px !important;
 }
 
-/* Modern Alerts */
 .alert {
     border-radius: var(--ui-radius-md) !important;
-    border: 1px solid transparent !important;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 600;
 }
 
-.alert-success {
-    background-color: #f0fdf4 !important;
-    border-color: #bbf7d0 !important;
-    color: #166534 !important;
-}
+.alert-success { background-color: #ecfdf5 !important; border: 1px solid #a7f3d0 !important; color: #065f46 !important; }
+.alert-danger  { background-color: #fef2f2 !important; border: 1px solid #fecaca !important; color: #991b1b !important; }
 
-.alert-danger {
-    background-color: #fef2f2 !important;
-    border-color: #fecaca !important;
-    color: #991b1b !important;
-}
-
-/* Modern Tabs */
 .nav-tabs {
     border-bottom: 1px solid var(--ui-border) !important;
-    gap: 4px;
+    gap: 6px;
 }
 
 .nav-tabs .nav-link {
     border: none !important;
-    border-radius: 8px 8px 0 0 !important;
+    border-radius: 10px 10px 0 0 !important;
     color: var(--ui-text-muted) !important;
     font-weight: 600;
-    font-size: 0.875rem;
     padding: 10px 16px;
 }
 
 .nav-tabs .nav-link.active {
-    color: var(--ui-accent-hover) !important;
+    color: var(--ui-brand-dark) !important;
     background: transparent !important;
-    border-bottom: 2px solid var(--ui-accent) !important;
+    border-bottom: 2.5px solid var(--ui-brand-dark) !important;
+}
+
+@media (max-width: 991px) {
+    .topbar { padding: 0 16px !important; }
+    .content { padding: 0 14px 24px !important; }
+    .topbar-status-pill { display: none; }
 }

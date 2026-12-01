@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <!-- DataTables -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
-    <link rel="stylesheet" href="/dashboard/assets/css/admin-ui.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* Theme Colors */
@@ -845,6 +844,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/dashboard/assets/css/admin-ui.css?v=3">
 </head>
 <body>
     
@@ -946,7 +946,7 @@
                 </div>
             </div>
             <a href="/dashboard/logout" class="logout-btn" title="Çıxış et">
-                <i class="bi bi-box-arrow-right"></i> <span>Çıxış et</span>
+                <i data-lucide="log-out"></i> <span>Çıxış et</span>
             </a>
         </div>
     </div>
@@ -957,8 +957,20 @@
         <!-- Topbar -->
         <div class="topbar">
             <button type="button" class="toggle-sidebar-btn" id="toggleSidebar" aria-label="Yan paneli aç/bağla">
-                <i class="bi bi-list"></i>
+                <i data-lucide="panel-left"></i>
             </button>
+            <div class="topbar-right">
+                <span class="topbar-status-pill">
+                    <span class="topbar-status-dot"></span>
+                    Sistem aktiv
+                </span>
+                <% if (user && user.role === 'ADMIN') { %>
+                    <a href="/dashboard/backup" class="topbar-quick-btn">
+                        <i data-lucide="database-backup"></i>
+                        <span>Backup</span>
+                    </a>
+                <% } %>
+            </div>
         </div>
 
         <!-- Content -->
