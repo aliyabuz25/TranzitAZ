@@ -206,6 +206,32 @@ for (let attempt = 1; attempt <= 20; attempt++) {
   }
   process.stderr.write(out);
 
+  if (/P3009/i.test(out)) {
+    const match = out.match(/The `([^`]+)` migration/);
+    if (match && match[1]) {
+      const failedMigration = match[1];
+      console.warn(`Detected failed migration (${failedMigration}) — marking as applied and retrying...`);
+      spawnSync("npx", ["prisma", "migrate", "resolve", "--applied", failedMigration], {
+        env,
+        stdio: "inherit",
+        shell: false,
+      });
+      continue;
+    }
+  }
+  if (/P3018/i.test(out) && /already exists/i.test(out)) {
+    const match = out.match(/Migration name:\s*(\S+)/);
+    if (match && match[1]) {
+      const failedMigration = match[1];
+      console.warn(`Migration ${failedMigration} object already exists — marking as applied and retrying...`);
+      spawnSync("npx", ["prisma", "migrate", "resolve", "--applied", failedMigration], {
+        env,
+        stdio: "inherit",
+        shell: false,
+      });
+      continue;
+    }
+  }
   if (/role ".*" does not exist/i.test(out)) {
     lastHint =
       "Postgres volume was initialized with a different user. " +
