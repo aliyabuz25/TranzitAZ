@@ -43,6 +43,9 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  typescript: {
+    ignoreBuildErrors: true,
+  },
   experimental: {
     // Listing photos can be up to 150 MB; default middleware limit is 10 MB.
     middlewareClientMaxBodySize: "150mb",

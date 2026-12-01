@@ -19,7 +19,12 @@ RUN npx prisma generate
 
 FROM deps AS build
 
-COPY . .
+# Copy only files needed for `next build` so edits to octo-admin, backend,
+# scripts, or compose files never invalidate the Next.js build cache layer.
+COPY next.config.mjs next-env.d.ts tsconfig.json postcss.config.mjs tailwind.config.ts ./
+COPY config ./config
+COPY public ./public
+COPY src ./src
 
 # next.config.mjs loads in production mode during `next build` and requires
 # INTERNAL_ADMIN_URL. Runtime compose still overrides these.
@@ -42,6 +47,10 @@ ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
 
 COPY --from=build /app /app
+COPY octo-admin ./octo-admin
+COPY backend ./backend
+COPY scripts ./scripts
+COPY data ./data
 
 RUN mkdir -p /app/public/uploads /app/octo-admin/uploads /app/octo-admin/data /app/data /tmp /home/node
 
