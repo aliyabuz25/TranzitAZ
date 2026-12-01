@@ -1,0 +1,315 @@
+/* ==========================================================================
+   Tranzit.AZ Admin — Modern SaaS UI Design System (Shadcn / Linear inspired)
+   Zero-breakage layer over Bootstrap 5 grid, modals, tooltips & DataTables
+   ========================================================================== */
+
+:root {
+    --ui-canvas: #f8fafc;
+    --ui-surface: #ffffff;
+    --ui-surface-subtle: #f1f5f9;
+    --ui-border: #e2e8f0;
+    --ui-border-strong: #cbd5e1;
+    --ui-text: #0f172a;
+    --ui-text-secondary: #475569;
+    --ui-text-muted: #64748b;
+    --ui-accent: #f97316;
+    --ui-accent-hover: #ea580c;
+    --ui-accent-soft: #fff7ed;
+    --ui-radius-sm: 8px;
+    --ui-radius-md: 12px;
+    --ui-radius-lg: 16px;
+    --ui-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --ui-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    --ui-shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+    --ui-ring: 0 0 0 3px rgba(249, 115, 22, 0.16);
+}
+
+body {
+    background-color: var(--ui-canvas) !important;
+    color: var(--ui-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Sticky frosted-glass topbar */
+.topbar {
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--ui-border) !important;
+    box-shadow: none !important;
+}
+
+/* Modern Cards */
+.card {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border) !important;
+    border-radius: var(--ui-radius-lg) !important;
+    box-shadow: var(--ui-shadow-xs) !important;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-header {
+    background: transparent !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    padding: 16px 20px !important;
+    font-weight: 600;
+    color: var(--ui-text);
+}
+
+.card-body {
+    padding: 20px !important;
+}
+
+/* Modern Buttons */
+.btn {
+    border-radius: var(--ui-radius-sm) !important;
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
+    letter-spacing: -0.01em;
+    padding: 0.5rem 0.95rem;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease !important;
+}
+
+.btn:active {
+    transform: translateY(0.5px);
+}
+
+.btn-sm {
+    padding: 0.35rem 0.7rem !important;
+    font-size: 0.8125rem !important;
+    border-radius: 7px !important;
+}
+
+.btn-primary {
+    background-color: var(--ui-accent) !important;
+    border-color: var(--ui-accent) !important;
+    color: #ffffff !important;
+    box-shadow: 0 1px 2px rgba(249, 115, 22, 0.22);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--ui-accent-hover) !important;
+    border-color: var(--ui-accent-hover) !important;
+    box-shadow: var(--ui-ring) !important;
+}
+
+.btn-dark {
+    background-color: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+}
+
+.btn-dark:hover {
+    background-color: #1e293b !important;
+    border-color: #1e293b !important;
+}
+
+.btn-outline-secondary,
+.btn-outline-dark {
+    border-color: var(--ui-border-strong) !important;
+    color: var(--ui-text) !important;
+    background: var(--ui-surface) !important;
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-dark:hover {
+    background: var(--ui-surface-subtle) !important;
+    border-color: #94a3b8 !important;
+    color: var(--ui-text) !important;
+}
+
+/* Modern Form Controls */
+.form-label {
+    font-size: 0.8125rem !important;
+    font-weight: 600 !important;
+    color: #334155 !important;
+    margin-bottom: 6px !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px !important;
+    border: 1px solid var(--ui-border-strong) !important;
+    background-color: var(--ui-surface) !important;
+    color: var(--ui-text) !important;
+    font-size: 0.875rem !important;
+    padding: 0.55rem 0.85rem !important;
+    box-shadow: var(--ui-shadow-xs);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--ui-accent) !important;
+    box-shadow: var(--ui-ring) !important;
+}
+
+.input-group-text {
+    border-radius: 10px 0 0 10px !important;
+    border-color: var(--ui-border-strong) !important;
+    background-color: var(--ui-canvas) !important;
+    color: var(--ui-text-muted) !important;
+    font-size: 0.875rem;
+}
+
+/* Modern Tables & DataTables */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: #f8fafc;
+    margin-bottom: 0;
+    font-size: 0.875rem;
+}
+
+.table thead th {
+    background-color: #f8fafc !important;
+    color: var(--ui-text-muted) !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--ui-border) !important;
+    padding: 12px 14px !important;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 13px 14px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    color: #1e293b;
+    vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+    border-radius: 9px !important;
+    border: 1px solid var(--ui-border-strong) !important;
+    padding: 5px 10px !important;
+    font-size: 0.85rem !important;
+}
+
+.pagination .page-link {
+    border-radius: 8px !important;
+    margin: 0 2px;
+    border: 1px solid var(--ui-border) !important;
+    color: var(--ui-text-secondary) !important;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--ui-accent) !important;
+    border-color: var(--ui-accent) !important;
+    color: #ffffff !important;
+}
+
+/* Modern Soft Badges */
+.badge {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-weight: 600 !important;
+    font-size: 0.75rem !important;
+    padding: 0.35em 0.7em !important;
+    border-radius: 999px !important;
+    letter-spacing: 0.01em;
+}
+
+.badge.bg-success {
+    background-color: #dcfce7 !important;
+    color: #15803d !important;
+}
+
+.badge.bg-warning {
+    background-color: #fef3c7 !important;
+    color: #b45309 !important;
+}
+
+.badge.bg-danger {
+    background-color: #fee2e2 !important;
+    color: #b91c1c !important;
+}
+
+.badge.bg-primary {
+    background-color: #ffedd5 !important;
+    color: #c2410c !important;
+}
+
+.badge.bg-secondary {
+    background-color: #f1f5f9 !important;
+    color: #475569 !important;
+}
+
+/* Modern Modals */
+.modal-backdrop.show {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    background-color: rgba(15, 23, 42, 0.45) !important;
+}
+
+.modal-content {
+    border: 1px solid var(--ui-border) !important;
+    border-radius: var(--ui-radius-lg) !important;
+    box-shadow: var(--ui-shadow-md) !important;
+    overflow: hidden;
+}
+
+.modal-header {
+    border-bottom: 1px solid #f1f5f9 !important;
+    padding: 18px 22px !important;
+}
+
+.modal-body {
+    padding: 20px 22px !important;
+}
+
+.modal-footer {
+    border-top: 1px solid #f1f5f9 !important;
+    background: #f8fafc;
+    padding: 14px 22px !important;
+}
+
+/* Modern Alerts */
+.alert {
+    border-radius: var(--ui-radius-md) !important;
+    border: 1px solid transparent !important;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: #f0fdf4 !important;
+    border-color: #bbf7d0 !important;
+    color: #166534 !important;
+}
+
+.alert-danger {
+    background-color: #fef2f2 !important;
+    border-color: #fecaca !important;
+    color: #991b1b !important;
+}
+
+/* Modern Tabs */
+.nav-tabs {
+    border-bottom: 1px solid var(--ui-border) !important;
+    gap: 4px;
+}
+
+.nav-tabs .nav-link {
+    border: none !important;
+    border-radius: 8px 8px 0 0 !important;
+    color: var(--ui-text-muted) !important;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 10px 16px;
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--ui-accent-hover) !important;
+    background: transparent !important;
+    border-bottom: 2px solid var(--ui-accent) !important;
+}
